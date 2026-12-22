@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedro Carvalho — Focused B2B Add-ons for Jira, Confluence, monday.com &amp; Google Sheets</title>
+  <meta name="description" content="Focused, native-cloud add-ons for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Built to fix everyday workflow friction with zero external servers and straightforward pricing." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#FAFAFB" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/" />
+  <meta property="og:title" content="Pedro Carvalho — B2B Add-ons for Jira, Confluence, monday.com &amp; Google Sheets" />
+  <meta property="og:description" content="Focused add-ons for Jira, Confluence, monday.com, and Google Sheets — built to fix the clunky workflows teams complain about most, at straightforward pricing." />
+  <meta property="og:site_name" content="Pedro Carvalho Apps" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Pedro Carvalho — B2B Add-ons for Jira, Confluence, monday.com &amp; Google Sheets" />
+  <meta name="twitter:description" content="Focused add-ons running natively inside Jira, Confluence, monday.com, and Google Sheets. Straightforward pricing, zero external servers." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Pedro Carvalho",
+        "url": "https://dayinportugal-coder.github.io/",
+        "email": "mailto:dayinportugal@gmail.com",
+        "sameAs": [
+          "https://x.com/_peterk",
+          "https://github.com/dayinportugal-coder"
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Pedro Carvalho B2B Add-ons",
+        "itemListElement": [
+          {
+            "@type": "SoftwareApplication",
+            "position": 1,
+            "name": "EpicPivot",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Jira Cloud",
+            "url": "https://dayinportugal-coder.github.io/epicpivot/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 2,
+            "name": "ClearApprove",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Confluence Cloud",
+            "url": "https://dayinportugal-coder.github.io/clearapprove/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 3,
+            "name": "ClearSLA",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Jira Cloud",
+            "url": "https://dayinportugal-coder.github.io/clearsla/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 4,
+            "name": "ClearCheck",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Jira Cloud",
+            "url": "https://dayinportugal-coder.github.io/clearcheck/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 5,
+            "name": "ClearSubitems",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "monday.com",
+            "url": "https://dayinportugal-coder.github.io/clearsubitems-docs/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 6,
+            "name": "ClearSignOff",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "monday.com",
+            "url": "https://dayinportugal-coder.github.io/clearsignoff-docs/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 7,
+            "name": "MatchLedger",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "Google Sheets",
+            "url": "https://dayinportugal-coder.github.io/matchledger-sheets/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #fafafb;
+      --surface: #ffffff;
+      --surface-subtle: #f4f5f7;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.09);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px 420px at 18% -6%, rgba(37, 99, 235, 0.065), transparent 65%),
+        radial-gradient(760px 380px at 86% -4%, rgba(109, 40, 217, 0.045), transparent 62%);
+      background-repeat: no-repeat;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Compact Sticky Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 250, 251, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 140ms var(--ease), color 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .nav-tab:hover { color: var(--text); }
+
+    .nav-tab[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: var(--text);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: transform 140ms var(--ease), background 140ms var(--ease);
+    }
+    .nav-cta:hover { background: #1e293b; transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-xs);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4.2vw, 42px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 760px;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: background 140ms var(--ease), transform 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 140ms var(--ease), background 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .btn-secondary:hover {
+      border-color: rgba(15, 23, 42, 0.26);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    /* Section Header */
+    .section {
+      padding: 28px 0 24px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Mobile filter pills */
+    .mobile-filters {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease);
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card[hidden] { display: none; }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .app-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .icon-jira { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); color: #1d4ed8; }
+    .icon-confluence { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); color: #0369a1; }
+    .icon-monday { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); color: #6d28d9; }
+    .icon-sheets { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); color: #047857; }
+
+    .app-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .platform-label {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-review {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .status-live {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14.25px;
+      line-height: 1.55;
+    }
+
+    .spec-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid rgba(15, 23, 42, 0.045);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .spec-price {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 130ms var(--ease), border-color 130ms var(--ease), color 130ms var(--ease);
+    }
+    .card-btn:hover {
+      background: var(--surface-subtle);
+      border-color: rgba(15, 23, 42, 0.24);
+    }
+
+    .card-btn-demo {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.22);
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+    .card-btn-demo:hover {
+      background: rgba(37, 99, 235, 0.14);
+      border-color: rgba(37, 99, 235, 0.36);
+    }
+
+    .card-btn-primary {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+    .card-btn-primary:hover {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* Secondary Template Strip */
+    .template-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .template-info h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .template-info p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Guides Grid */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .guide-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .guide-title {
+      margin: 0;
+      font-size: 13.75px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .guide-arrow {
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Subscribe Card */
+    .subscribe-section {
+      padding: 32px 0 44px;
+    }
+
+    .subscribe-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .subscribe-copy {
+      max-width: 560px;
+    }
+
+    .subscribe-copy h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .subscribe-copy p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14.75px;
+      line-height: 1.6;
+    }
+
+    .subscribe-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .subscribe-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .subscribe-note a {
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .subscribe-note a:hover { color: var(--text); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-tabs { display: none; }
+      .mobile-filters { display: flex; }
+      .guides-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .hero { padding: 36px 0 24px; }
+      .grid { grid-template-columns: 1fr; }
+      .guides-grid { grid-template-columns: 1fr; }
+      .subscribe-card { padding: 24px 20px; }
+      .topbar-inner { height: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Pedro Carvalho Apps Home">
+        <span class="brand-mark">PC</span>
+        <span>Pedro Carvalho</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Filter apps by platform">
+        <button class="nav-tab" data-filter="all" aria-pressed="true">All (7)</button>
+        <button class="nav-tab" data-filter="jira" aria-pressed="false">Jira (3)</button>
+        <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence (1)</button>
+        <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com (2)</button>
+        <button class="nav-tab" data-filter="sheets" aria-pressed="false">Google Sheets (1)</button>
+      </nav>
+
+      <a href="#subscribe" class="nav-cta">Get updates</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>B2B Marketplace Add-ons &middot; Native Cloud Runtime</span>
+        </div>
+
+        <h1>Focused add-ons for Jira, Confluence, monday.com, and Google Sheets.</h1>
+        <p class="hero-sub">
+          Built to fix the clunky workflows teams complain about most — running natively inside your existing tools, with zero external servers and straightforward pricing.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://netmend.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Subscribe for launch updates
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#apps" class="btn-secondary">Browse all 7 apps</a>
+        </div>
+
+        <div class="trust-strip">
+          <span class="trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.5L4 5v4.5c0 3.7 2.5 7 6 8 3.5-1 6-4.3 6-8V5l-6-2.5z" stroke-linejoin="round"/></svg>
+            Zero external data egress
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7.5"/><path d="M7.2 10.2l1.8 1.8 3.8-4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Free tiers &amp; 14-day trials
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4.5" width="14" height="11" rx="2"/><path d="M3.5 6.5L10 11l6.5-4.5" stroke-linejoin="round"/></svg>
+            Direct support at dayinportugal@gmail.com
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">B2B Add-ons</h2>
+          <span class="section-meta" id="app-count">Showing 7 of 7 apps</span>
+        </div>
+
+        <div class="mobile-filters" aria-label="Filter apps by platform (mobile)">
+          <button class="nav-tab" data-filter="all" aria-pressed="true">All (7)</button>
+          <button class="nav-tab" data-filter="jira" aria-pressed="false">Jira</button>
+          <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence</button>
+          <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com</button>
+          <button class="nav-tab" data-filter="sheets" aria-pressed="false">Sheets</button>
+        </div>
+
+        <div class="grid" id="apps-grid">
+          <!-- 1. ClearSubitems -->
+          <article class="card" data-platform="monday">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-monday">CS</div>
+                  <div>
+                    <h3 class="app-name">ClearSubitems</h3>
+                    <div class="platform-label">monday.com</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Reusable subitem templates, rollups written directly into real parent columns (not mirror columns), and bidirectional parent-subitem status sync.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>Hosted on monday code</span>
+                <span class="spec-price">14-day trial &middot; From $19/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/demo.html" class="card-btn card-btn-demo">Interactive Demo &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/" class="card-btn">Overview</a>
+                <a href="https://dayinportugal-coder.github.io/clearsubitems-docs/pricing.html" class="card-btn">Pricing</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. ClearSignOff -->
+          <article class="card" data-platform="monday">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-monday">SO</div>
+                  <div>
+                    <h3 class="app-name">ClearSignOff</h3>
+                    <div class="platform-label">monday.com</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Multi-stage approval workflows, mandatory pre-flight required-field gates, and an immutable SHA-256 audit ledger with 1-click PDF Audit Dossiers.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>Hosted on monday code</span>
+                <span class="spec-price">14-day trial &middot; From $49/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/demo.html" class="card-btn card-btn-demo">Interactive Demo &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/" class="card-btn">Overview</a>
+                <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/pricing.html" class="card-btn">Pricing</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. EpicPivot -->
+          <article class="card" data-platform="jira">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-jira">EP</div>
+                  <div>
+                    <h3 class="app-name">EpicPivot</h3>
+                    <div class="platform-label">Jira Cloud</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Cross-project Epic roll-up, worklog pivot tables, and Time in Status reporting right inside Jira Cloud — replacing manual Jira-to-Excel exports.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; $108/mo (100u)</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/epicpivot/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/epicpivot/jira-epic-rollup-reporting-alternative.html" class="card-btn">Comparison</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. ClearApprove -->
+          <article class="card" data-platform="confluence">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-confluence">CA</div>
+                  <div>
+                    <h3 class="app-name">ClearApprove</h3>
+                    <div class="platform-label">Confluence Cloud</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Visual multi-stage document approvals across every Confluence space with version-locked ISO 27001 / SOC 2 audit trails and zero JSON editing.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; $1.40/user/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearapprove/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearapprove/docs.html" class="card-btn">Docs</a>
+                <a href="https://dayinportugal-coder.github.io/clearapprove/confluence-document-approval-alternative.html" class="card-btn">Comparison</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. ClearSLA -->
+          <article class="card" data-platform="jira">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-jira">SL</div>
+                  <div>
+                    <h3 class="app-name">ClearSLA</h3>
+                    <div class="platform-label">Jira Cloud &amp; JSM</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Deterministic business-hours SLA tracking, pause rules on Waiting for Customer, breach alerts, and CSV compliance reports for Jira Software and JSM.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; $1.05/user/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearsla/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearsla/docs.html" class="card-btn">Docs</a>
+                <a href="https://dayinportugal-coder.github.io/clearsla/jira-sla-tracker-alternative.html" class="card-btn">Comparison</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. ClearCheck -->
+          <article class="card" data-platform="jira">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-jira">CC</div>
+                  <div>
+                    <h3 class="app-name">ClearCheck</h3>
+                    <div class="platform-label">Jira Cloud</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Fast native checklists, reusable project templates, automatic issue-creation rules, and Definition of Done workflow transition gates inside Jira Cloud.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; $0.49/user/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearcheck/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearcheck/docs.html" class="card-btn">Docs</a>
+                <a href="https://dayinportugal-coder.github.io/clearcheck/jira-checklist-definition-of-done-alternative.html" class="card-btn">Comparison</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. MatchLedger -->
+          <article class="card" data-platform="sheets">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-sheets">ML</div>
+                  <div>
+                    <h3 class="app-name">MatchLedger</h3>
+                    <div class="platform-label">Google Sheets&trade;</div>
+                  </div>
+                </div>
+                <span class="status-badge status-review"><span class="status-dot"></span>In Marketplace Review</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Bank statement and invoice reconciliation directly inside Google Sheets — handles EU/US formats, Stripe/PayPal fees, fuzzy vendor names, partial payments, and duplicates.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>Native Sheets Add-on</span>
+                <span class="spec-price">Free &le;50 rows &middot; Pro unlimited</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/matchledger-sheets/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/matchledger-sheets/docs.html" class="card-btn">Docs</a>
+                <a href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html" class="card-btn">Guide</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Templates & Kits (Live on Gumroad) -->
+    <section class="section" aria-label="Templates">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Ready-to-Use Templates</h2>
+          <span class="section-meta">Available now</span>
+        </div>
+        <div class="template-banner">
+          <div class="template-info">
+            <h3>Multi-Channel Agency Reporting Excel Template</h3>
+            <p>Consolidated client reporting workbook for Google Ads, Meta Ads, GA4, and Shopify — built to cut weekly manual copy-pasting.</p>
+          </div>
+          <div class="card-actions">
+            <span class="status-badge status-live"><span class="status-dot"></span>Live on Gumroad</span>
+            <a href="https://netmend.gumroad.com/l/kjeqke" target="_blank" rel="noopener noreferrer" class="card-btn card-btn-primary">View Template &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solution Guides (12 SEO Guides) -->
+    <section id="guides" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Workflow Guides &amp; Playbooks</h2>
+          <span class="section-meta">12 technical guides</span>
+        </div>
+
+        <div class="guides-grid">
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/epicpivot/guides/jira-epic-rollup.html">
+            <div>
+              <div class="guide-tag">Jira Cloud &middot; EpicPivot</div>
+              <h3 class="guide-title">Jira Cloud Epic Roll-up: Story Points, Estimates &amp; % Done</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/epicpivot/guides/jira-time-in-status.html">
+            <div>
+              <div class="guide-tag">Jira Cloud &middot; EpicPivot</div>
+              <h3 class="guide-title">Jira Cloud Time in Status &amp; Cycle-Time Bottleneck Report</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearapprove/guides/confluence-approval-workflow.html">
+            <div>
+              <div class="guide-tag">Confluence &middot; ClearApprove</div>
+              <h3 class="guide-title">Confluence Cloud Approval Workflow (Zero-JSON Visual Builder)</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearapprove/guides/confluence-iso-27001-audit-trail.html">
+            <div>
+              <div class="guide-tag">Confluence &middot; ClearApprove</div>
+              <h3 class="guide-title">Confluence ISO 27001 &amp; SOC 2 Document Approvals &amp; Audit Trail</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-tracking.html">
+            <div>
+              <div class="guide-tag">Jira &amp; JSM &middot; ClearSLA</div>
+              <h3 class="guide-title">Jira Cloud &amp; JSM Business-Hours SLA Tracking Guide</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearsla/guides/jira-sla-breach-alerts.html">
+            <div>
+              <div class="guide-tag">Jira &amp; JSM &middot; ClearSLA</div>
+              <h3 class="guide-title">Jira SLA Breach Alerts, Dashboard Gadget &amp; CSV Reports</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearcheck/guides/jira-definition-of-done.html">
+            <div>
+              <div class="guide-tag">Jira Cloud &middot; ClearCheck</div>
+              <h3 class="guide-title">Enforce Definition of Done in Jira Cloud with Workflow Gates</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearcheck/guides/jira-checklist-templates.html">
+            <div>
+              <div class="guide-tag">Jira Cloud &middot; ClearCheck</div>
+              <h3 class="guide-title">Jira Cloud Checklist Templates &amp; Auto-Apply Rules</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html">
+            <div>
+              <div class="guide-tag">monday.com &middot; ClearSubitems</div>
+              <h3 class="guide-title">monday.com Subitem Rollup to Real Parent Columns</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html">
+            <div>
+              <div class="guide-tag">monday.com &middot; ClearSubitems</div>
+              <h3 class="guide-title">monday.com Subitem Templates: Auto-Create Checklists</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/clearsignoff-docs/guides/monday-multi-stage-approval-workflow.html">
+            <div>
+              <div class="guide-tag">monday.com &middot; ClearSignOff</div>
+              <h3 class="guide-title">Build a Multi-Stage Approval Workflow in monday.com</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+
+          <a class="guide-card" href="https://dayinportugal-coder.github.io/matchledger-sheets/google-sheets-bank-reconciliation.html">
+            <div>
+              <div class="guide-tag">Google Sheets &middot; MatchLedger</div>
+              <h3 class="guide-title">Reconcile Bank Statements &amp; Invoices in Google Sheets</h3>
+            </div>
+            <span class="guide-arrow">Read guide &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gentle Subscribe Capture -->
+    <section id="subscribe" class="subscribe-section">
+      <div class="container">
+        <div class="subscribe-card">
+          <div class="subscribe-copy">
+            <h2>Want a quiet heads-up when these go live?</h2>
+            <p>
+              No weekly newsletter, no fluff. Leave your email and I&rsquo;ll send a short note when an add-on clears Marketplace review or ships a meaningful update.
+            </p>
+          </div>
+          <div class="subscribe-actions">
+            <a href="https://netmend.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Subscribe for launch updates
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <span class="subscribe-note">
+              Need early access or a security questionnaire? <a href="mailto:dayinportugal@gmail.com?subject=Launch%20updates%20%E2%80%94%20Pedro%20Carvalho%20Apps">Email dayinportugal@gmail.com</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Pedro Carvalho</span>
+      <div class="footer-links">
+        <a href="https://x.com/_peterk" target="_blank" rel="noopener noreferrer">X (@_peterk)</a>
+        <a href="https://github.com/dayinportugal-coder" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://netmend.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('[data-filter]');
+      const cards = document.querySelectorAll('#apps-grid .card');
+      const countEl = document.getElementById('app-count');
+
+      function applyFilter(filter) {
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.platform === filter;
+          card.hidden = !match;
+          if (match) visible++;
+        });
+        buttons.forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.filter === filter ? 'true' : 'false');
+        });
+        if (countEl) {
+          countEl.textContent = filter === 'all'
+            ? 'Showing ' + visible + ' of ' + cards.length + ' apps'
+            : 'Showing ' + visible + ' matching app' + (visible === 1 ? '' : 's');
+        }
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.filter);
+          if (window.scrollY > 360) {
+            document.getElementById('apps')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
