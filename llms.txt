@@ -1,6 +1,6 @@
 # Pedro Carvalho — B2B Add-ons Hub
 
-> Central product hub for thirteen focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent EUR pricing, built for real ops, finance, and engineering teams.
+> Central product hub for sixteen focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent EUR pricing, built for real ops, finance, and engineering teams.
 
 ## Overview
 - **Publisher:** Pedro Carvalho (Day in Portugal)
@@ -9,7 +9,7 @@
 - **Support & Contact:** dayinportugal@gmail.com
 - **Last Updated:** 2026-12-23
 
-## Product Suite (13 Apps)
+## Product Suite (16 Apps)
 - **EpicPivot** (Jira Cloud, Free <=10 users · €101/mo for 100u): Epic roll-up, pivot tables, worklogs, and Time in Status inside Atlassian Forge. https://dayinportugal-coder.github.io/epicpivot/
 - **ClearApprove** (Confluence Cloud, Free <=10 users · €1.31/user/mo): Visual multi-stage document approval workflows and ISO 27001 / SOC 2 audit trails. https://dayinportugal-coder.github.io/clearapprove/
 - **ClearSLA** (Jira Cloud & JSM, Free <=10 users · €0.98/user/mo): Business-hours SLA tracking, pause rules, and breach alerts without requiring JSM. https://dayinportugal-coder.github.io/clearsla/
@@ -23,8 +23,14 @@
 - **ClearGlossary** (Confluence Cloud, Free <=10 users · €1.00/user/mo): Team glossary, acronyms, and terminology manager with A–Z directory, page term highlighting, term cards, and CSV import/export. https://dayinportugal-coder.github.io/clearglossary-confluence/
 - **ClearCapacity** (monday.com, Free up to 5 members · Pro €19/mo · Business €49/mo): Weekly team capacity and workload matrix with PTO and part-time hours, rebalance suggestions, and CSV export. https://dayinportugal-coder.github.io/clearcapacity-monday/
 - **MatchLedger** (Google Sheets): 5-pass bank and invoice reconciliation engine directly inside Google Sheets with zero external requests. https://dayinportugal-coder.github.io/matchledger-sheets/
+- **ClearDeps** (Jira Cloud, Free <=10 users · €1.50/user/mo): Dependency and blocker visualizer with dependency map, critical path, blast radius, blocker risk queue and circular-loop detection inside Atlassian Forge. https://dayinportugal-coder.github.io/cleardeps-jira/
+- **ClearChangelog** (Confluence Cloud, Free <=10 users · €1.20/user/mo): Product updates portal and changelog by version, with Public/Internal audiences, embeddable feed macro, and HTML, RSS and Markdown exports. https://dayinportugal-coder.github.io/clearchangelog-confluence/
+- **ClearBudget** (monday.com, Free up to 5 projects · Pro €19/mo · Business €49/mo): Budget vs actual hours and costs in euros, role rate cards, burn %, projected overrun, gross margin and overrun alerts. https://dayinportugal-coder.github.io/clearbudget-monday/
 
 ## Frequently Asked Questions
 - **Do these add-ons send my data to external servers?** No. The Atlassian apps run natively on Atlassian Forge, MatchLedger runs inside Google Apps Script in your spreadsheet, and the monday.com apps run on monday code with zero third-party data resale.
 - **How much do the add-ons cost?** Each app has transparent pricing listed in EUR on the hub and on its documentation page, with free tiers or 14-day trials before paid billing.
 - **Who builds and supports these apps?** All add-ons are built and supported directly by Pedro Carvalho (Day in Portugal) via dayinportugal@gmail.com.
+
+## Tools
+- **ROI Calculator & B2B App Comparator:** Estimate the monthly and yearly cost of manual work in euros and compare the 16 apps. https://dayinportugal-coder.github.io/roi-calculator.html

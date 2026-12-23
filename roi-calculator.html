@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROI Calculator &amp; B2B App Comparator — Pedro Carvalho</title>
+<meta name="description" content="Estimate the monthly and yearly cost of manual work in Jira, Confluence, monday.com and Google Sheets, in euros, and compare the add-ons that fit your team.">
+<meta name="author" content="Pedro Carvalho">
+<link rel="canonical" href="https://dayinportugal-coder.github.io/roi-calculator.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafafb;--surface:#fff;--surface-subtle:#f4f5f7;
+  --border:rgba(15,23,42,.08);--border-strong:rgba(15,23,42,.14);
+  --text:#0f172a;--text-secondary:#475569;--text-muted:#64748b;
+  --accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:rgba(37,99,235,.08);
+  --emerald:#059669;--emerald-soft:rgba(5,150,105,.09);
+  --violet:#6d28d9;--violet-soft:rgba(109,40,217,.08);
+  --amber:#b45309;--amber-soft:rgba(217,119,6,.10);
+  --rose:#be123c;--rose-soft:rgba(225,29,72,.08);
+  --font-display:'Plus Jakarta Sans','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+  --sh-xs:0 1px 2px rgba(15,23,42,.04);
+  --sh-sm:0 2px 8px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.03);
+  --sh-md:0 10px 28px rgba(15,23,42,.07),0 2px 6px rgba(15,23,42,.04);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 420px at 12% -8%,rgba(37,99,235,.09),transparent 60%),radial-gradient(700px 380px at 95% 0%,rgba(109,40,217,.07),transparent 60%);
+  background-repeat:no-repeat}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent-hover)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Header */
+header.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);background:rgba(250,250,251,.78);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600}
+.brand:hover{color:var(--text)}
+.logo{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-size:12px;font-weight:700;background:linear-gradient(135deg,#1d4ed8,#6d28d9);box-shadow:0 2px 6px rgba(37,99,235,.25)}
+.brand small{color:var(--text-muted);font-weight:500;font-size:12.5px}
+.navlinks{display:flex;align-items:center;gap:4px}
+.navlinks a{padding:6px 10px;border-radius:var(--r-sm);color:var(--text-secondary);font-size:13.5px;font-weight:500;transition:background .18s var(--ease),color .18s var(--ease)}
+.navlinks a:hover{background:var(--surface-subtle);color:var(--text)}
+.navlinks .cta{background:var(--text);color:#fff;margin-left:6px}
+.navlinks .cta:hover{background:#1e293b;color:#fff}
+@media (max-width:360px){.seg button{font-size:11.5px}.panel{padding:16px}.wrap{padding:0 14px}}
+@media (max-width:640px){.navlinks a:not(.cta){display:none}.brand small{display:none}}
+
+/* Hero */
+.hero{padding:52px 0 28px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--text-secondary);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px 10px;box-shadow:var(--sh-xs)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--emerald);display:inline-block}
+h1{font-family:var(--font-display);font-size:clamp(28px,4.2vw,42px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 12px}
+h1 span{background:linear-gradient(90deg,#1d4ed8,#6d28d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--text-secondary);font-size:16.5px}
+
+/* Layout */
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start;padding-bottom:8px}
+@media (max-width:920px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
+.panel{padding:22px}
+.panel h2,.section-head h2{font-family:var(--font-display);font-size:17px;margin:0;letter-spacing:-.01em}
+.panel .sub{color:var(--text-muted);font-size:13px;margin:4px 0 18px}
+.field{margin-bottom:20px}
+.field>label,.lbl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:8px}
+.lbl .val,.field>label .val{font-family:var(--font-mono);font-size:12.5px;color:var(--text);background:var(--surface-subtle);border:1px solid var(--border);padding:1px 7px;border-radius:6px}
+
+/* Platform segmented control */
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:11px}
+.seg button{appearance:none;border:0;background:transparent;padding:8px 4px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--text-secondary);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease),transform .12s var(--ease)}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(15,23,42,.10),0 0 0 1px var(--border)}
+.picon{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:700;font-family:var(--font-display);color:#fff}
+
+/* Inputs */
+.row{display:grid;grid-template-columns:1fr 88px;gap:12px;align-items:center}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--p,50%),#e2e8f0 var(--p,50%));outline-offset:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--border-strong);box-shadow:0 1px 4px rgba(15,23,42,.18);cursor:pointer;transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.12);box-shadow:0 2px 8px rgba(37,99,235,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid var(--border-strong);box-shadow:0 1px 4px rgba(15,23,42,.18);cursor:pointer}
+.num{position:relative}
+.num input{width:100%;height:36px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 10px;text-align:right;font-family:var(--font-mono);font-size:13px;background:var(--surface);transition:border-color .15s,box-shadow .15s}
+.num.has-suffix input{padding-right:24px}
+.num .suf{position:absolute;right:9px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:12.5px;pointer-events:none}
+.num input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.hint{font-size:12px;color:var(--text-muted);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.two{grid-template-columns:1fr}}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;border:1px solid var(--border-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--text-secondary);cursor:pointer;transition:all .18s var(--ease)}
+.chip:hover{border-color:rgba(37,99,235,.4);color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:rgba(37,99,235,.45);color:var(--accent-hover)}
+details.adv{border-top:1px solid var(--border);padding-top:14px;margin-top:4px}
+details.adv summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--text-secondary);list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.adv summary::-webkit-details-marker{display:none}
+details.adv summary::after{content:'+';font-size:16px;color:var(--text-muted);transition:transform .2s var(--ease)}
+details.adv[open] summary::after{transform:rotate(45deg)}
+details.adv .advbody{padding-top:14px}
+
+/* Results */
+.results{display:grid;gap:20px;min-width:0}
+.panel{min-width:0}
+.kpis{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+@media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}.kpis .primary{grid-column:1/-1}}
+.kpi{padding:18px;border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface);box-shadow:var(--sh-sm);position:relative;overflow:hidden}
+.kpi .k{font-size:12.5px;color:var(--text-muted);font-weight:500}
+.kpi .v{font-family:var(--font-display);font-size:30px;letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .d{font-size:12px;color:var(--text-muted);margin-top:6px}
+.kpi.primary{color:#fff;border-color:transparent;background:linear-gradient(140deg,#0f172a 0%,#1e293b 55%,#1e3a8a 130%)}
+.kpi.primary::after{content:'';position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.35),transparent 65%);pointer-events:none}
+.kpi.primary .k,.kpi.primary .d{color:rgba(255,255,255,.68)}
+.kpi.primary .v{font-size:38px}
+.kpi.good .v{color:var(--emerald)}
+
+.breakdown{padding:16px 18px}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface-subtle);margin:12px 0 10px}
+.bar span{display:block;height:100%;transition:width .5s var(--ease)}
+.bar .b-saved{background:linear-gradient(90deg,#10b981,#059669)}
+.bar .b-cost{background:#f59e0b}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.legend b{font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+
+/* Recommendations */
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
+.section-head p{margin:2px 0 0;color:var(--text-muted);font-size:13px}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:1100px){.recs{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.recs{grid-template-columns:1fr}}
+.rec{padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);animation:rise .35s var(--ease) both}
+.rec:hover{transform:translateY(-2px);box-shadow:var(--sh-md);border-color:var(--border-strong)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rec-top{display:flex;align-items:center;gap:10px}
+.appicon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:12px;flex:none}
+.rec h3{margin:0;font-size:14.5px;font-weight:600}
+.rec .plat{font-size:12px;color:var(--text-muted)}
+.rec p{margin:0;font-size:13px;color:var(--text-secondary);flex:1}
+.rec-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12.5px}
+.rec-foot a{font-weight:500;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+.rec-foot span{min-width:0}
+.rec-foot a svg{transition:transform .18s var(--ease)}
+.rec-foot a:hover svg{transform:translateX(2px)}
+.tag{font-size:11px;font-weight:500;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.tag.match{background:var(--emerald-soft);color:var(--emerald)}
+.tag.soon{background:var(--amber-soft);color:var(--amber)}
+.tag.live{background:var(--surface-subtle);color:var(--text-secondary);border:1px solid var(--border)}
+
+/* Compare table */
+.compare{margin:36px 0 20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.filters{display:flex;gap:4px;padding:3px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;overflow-x:auto;max-width:100%}
+.filters button{appearance:none;border:0;background:transparent;padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--text-secondary);cursor:pointer;white-space:nowrap;transition:all .18s var(--ease)}
+.filters button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(15,23,42,.08),0 0 0 1px var(--border)}
+.tools-right{display:flex;gap:8px;align-items:center}
+.search{height:32px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 10px 0 30px;font-size:13px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 9px center no-repeat;width:190px}
+.search:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.tblwrap{overflow-x:auto;border-radius:var(--r-lg)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:820px}
+thead th{position:sticky;top:0;background:var(--surface-subtle);text-align:left;font-weight:500;color:var(--text-muted);font-size:12px;padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+thead th button{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit;display:inline-flex;gap:4px;align-items:center}
+thead th button:hover{color:var(--text)}
+thead th[aria-sort] button{color:var(--text)}
+.sortmark{font-size:10px;opacity:.8}
+tbody td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(37,99,235,.025)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr.sel{background:var(--accent-soft)}
+td.r,th.r{text-align:right}
+.mono{font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+.appcell{display:flex;align-items:center;gap:10px}
+.appcell .appicon{width:28px;height:28px;font-size:10.5px;border-radius:7px}
+.appcell strong{font-weight:600;display:block}
+.appcell small{color:var(--text-muted);font-size:12px;display:block;max-width:300px}
+.platbadge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-secondary);white-space:nowrap}
+.platbadge i{width:8px;height:8px;border-radius:2px;display:inline-block}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer;margin:0}
+.empty{padding:28px;text-align:center;color:var(--text-muted);font-size:13.5px}
+
+/* Compare tray */
+.tray{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:30;transition:transform .35s var(--ease),visibility 0s linear .35s;width:min(960px,calc(100% - 24px));visibility:hidden;pointer-events:none}
+.tray.on{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .35s var(--ease),visibility 0s}
+.tray-in{background:rgba(15,23,42,.94);color:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(15,23,42,.28);padding:12px 14px;backdrop-filter:blur(10px)}
+.tray-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.tray-head button{appearance:none;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer}
+.tray-grid{display:grid;grid-template-columns:repeat(var(--n,2),1fr);gap:8px;margin-top:10px}
+.tray-grid .tc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px}
+.tray-grid .tc strong{font-size:13.5px;display:block}
+.tray-grid .tc small{color:rgba(255,255,255,.6);font-size:11.5px;display:block}
+.tray-grid .tc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 0;font-size:12px}
+.tray-grid .tc dt{color:rgba(255,255,255,.55)}
+.tray-grid .tc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){
+.tray-grid{grid-template-columns:1fr;gap:6px;max-height:46vh;overflow:auto}
+.tray-grid .tc{padding:8px 10px}
+.tray-grid .tc dl{grid-template-columns:auto 1fr;gap:2px 12px}
+.tray-grid .tc dt{white-space:nowrap}
+.tray-grid .tc dd{min-width:0}
+}
+
+/* Method + footer */
+.method{margin:28px 0;padding:20px 22px}
+.method h2{font-family:var(--font-display);font-size:16px;margin:0 0 8px}
+.method ol{margin:0;padding-left:18px;color:var(--text-secondary);font-size:13.5px}
+.method li{margin:4px 0}
+.method code{font-family:var(--font-mono);font-size:12px;background:var(--surface-subtle);padding:1px 5px;border-radius:5px}
+footer{border-top:1px solid var(--border);padding:22px 0 32px;color:var(--text-muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:720px){
+ table{min-width:0;table-layout:fixed}
+ thead{display:none}
+ tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:4px 8px;padding:12px 14px;border-bottom:1px solid var(--border)}
+ tbody tr:last-child{border-bottom:0}
+ tbody td{display:block;padding:0;border:0}
+ tbody td:nth-child(1){grid-column:1;grid-row:1;padding-top:6px}
+ tbody td:nth-child(2){grid-column:2/4;grid-row:1}
+ tbody td:nth-child(3){grid-column:2;grid-row:2;white-space:nowrap}
+ tbody td:nth-child(4){grid-column:2/4;grid-row:3;color:var(--text-secondary);font-size:12.5px}
+ tbody td:nth-child(5){grid-column:2;grid-row:4;color:var(--text-muted);white-space:normal}
+ tbody td:nth-child(6){grid-column:2;grid-row:5;white-space:nowrap}
+ tbody td:nth-child(7){grid-column:3;grid-row:5;align-self:center}
+ tbody td:nth-child(6)::before{content:'Est. / year: ';font-family:var(--font-sans);color:var(--text-muted);font-size:12px}
+ .appcell small{max-width:none}
+ .search{width:100%}
+ .tools-right{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ROI Calculator &amp; B2B App Comparator — Pedro Carvalho">
+<meta property="og:description" content="Estimate the monthly and yearly cost of manual work in Jira, Confluence, monday.com and Google Sheets, in euros, and compare the add-ons that fit your team.">
+<meta property="og:url" content="https://dayinportugal-coder.github.io/roi-calculator.html">
+<meta name="robots" content="index, follow">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ROI Calculator & B2B App Comparator","url":"https://dayinportugal-coder.github.io/roi-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Estimate the monthly and yearly cost of manual work in Jira, Confluence, monday.com and Google Sheets, in euros, and compare 16 add-ons by Pedro Carvalho (Day in Portugal).","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Day in Portugal","url":"https://dayinportugal-coder.github.io/","email":"mailto:dayinportugal@gmail.com"},"author":{"@type":"Person","name":"Pedro Carvalho","url":"https://dayinportugal-coder.github.io/"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Day in Portugal Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ROI Calculator","item":"https://dayinportugal-coder.github.io/roi-calculator.html"}]}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="https://dayinportugal-coder.github.io/"><span class="logo">PC</span>Pedro Carvalho <small>· B2B add-ons</small></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#compare">Compare apps</a>
+      <a href="#method">Method</a>
+      <a class="cta" href="https://dayinportugal-coder.github.io/">All apps</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><i></i>Jira · Confluence · monday.com · Google Sheets</span>
+    <h1>How much is manual work <span>costing your team?</span></h1>
+    <p>Pick your platform, team size and the hours lost each week. You get an estimate of the monthly and yearly cost in euros, and the add-ons that fit the work you described.</p>
+  </section>
+
+  <section class="grid" id="calculator" aria-label="ROI calculator">
+    <form class="card panel" id="form" autocomplete="off" onsubmit="return false">
+      <h2>Your team</h2>
+      <p class="sub">Results update as you type.</p>
+
+      <div class="field">
+        <span class="lbl" id="platLbl">Platform</span>
+        <div class="seg" role="radiogroup" aria-labelledby="platLbl" id="platforms">
+          <button type="button" role="radio" aria-checked="true" data-p="jira"><span class="picon" style="background:#2563eb">J</span>Jira</button>
+          <button type="button" role="radio" aria-checked="false" data-p="confluence"><span class="picon" style="background:#1d4ed8">C</span>Confluence</button>
+          <button type="button" role="radio" aria-checked="false" data-p="monday"><span class="picon" style="background:#e2445c">m</span>monday.com</button>
+          <button type="button" role="radio" aria-checked="false" data-p="sheets"><span class="picon" style="background:#0f9d58">S</span>Sheets</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="users">People doing this work <span class="val" id="usersV">25</span></label>
+        <div class="row">
+          <input type="range" id="usersR" min="1" max="500" step="1" value="25" aria-label="People doing this work (slider)">
+          <div class="num"><input type="number" id="users" min="1" max="5000" step="1" value="25" inputmode="numeric"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="hours">Hours lost per person, per week <span class="val" id="hoursV">2 h</span></label>
+        <div class="row">
+          <input type="range" id="hoursR" min="0" max="20" step="0.5" value="2" aria-label="Hours lost per person per week (slider)">
+          <div class="num has-suffix"><input type="number" id="hours" min="0" max="60" step="0.5" value="2" inputmode="decimal"><span class="suf">h</span></div>
+        </div>
+        <div class="hint" id="hoursHint">Manual exports, chasing approvals, copy-paste between tools.</div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Where does the time go?</span>
+        <div class="chips" id="pains" role="group" aria-label="Types of manual work"></div>
+        <div class="hint">Optional. Select any that apply to get closer recommendations.</div>
+      </div>
+
+      <details class="adv">
+        <summary>Assumptions you can change</summary>
+        <div class="advbody">
+          <div class="two">
+            <div>
+              <label class="lbl" for="rate">Hourly cost (€)</label>
+              <div class="num has-suffix"><input type="number" id="rate" min="1" max="500" step="1" value="35" inputmode="decimal"><span class="suf">€</span></div>
+            </div>
+            <div>
+              <label class="lbl" for="recover">Share recovered (%)</label>
+              <div class="num has-suffix"><input type="number" id="recover" min="0" max="100" step="5" value="50" inputmode="numeric"><span class="suf">%</span></div>
+            </div>
+          </div>
+          <div class="hint">Defaults: €35 per hour and 50% of the lost time recovered. Both are estimates, not measurements.</div>
+        </div>
+      </details>
+    </form>
+
+    <div class="results">
+      <div class="kpis" aria-live="polite">
+        <div class="kpi primary">
+          <div class="k">Estimated yearly savings</div>
+          <div class="v" id="kYear">€0</div>
+          <div class="d" id="kYearD"></div>
+        </div>
+        <div class="kpi">
+          <div class="k">Monthly savings</div>
+          <div class="v" id="kMonth">€0</div>
+          <div class="d" id="kMonthD"></div>
+        </div>
+        <div class="kpi good">
+          <div class="k">Net after app cost</div>
+          <div class="v" id="kNet">€0</div>
+          <div class="d" id="kNetD">per year, top recommendation</div>
+        </div>
+      </div>
+
+      <div class="card breakdown">
+        <div class="legend" style="justify-content:space-between">
+          <span>Cost of lost time today: <b id="bLost">€0</b> / year</span>
+          <span id="bPayback"></span>
+        </div>
+        <div class="bar" aria-hidden="true"><span class="b-saved" id="barSaved" style="width:0"></span><span class="b-cost" id="barCost" style="width:0"></span></div>
+        <div class="legend">
+          <span><i style="background:#059669"></i>Recovered value</span>
+          <span><i style="background:#f59e0b"></i>Estimated app cost</span>
+          <span><i style="background:#e2e8f0"></i>Time still lost</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head">
+          <div><h2>Recommended for <span id="recPlat">Jira</span></h2><p id="recSub"></p></div>
+          <a href="#compare" style="font-size:13px;font-weight:500">See all 16 apps ↓</a>
+        </div>
+        <div class="recs" id="recs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="section-head">
+      <div><h2>Compare the 16 apps</h2><p>Tick up to 3 apps to compare them side by side. Estimated yearly cost uses your team size above.</p></div>
+    </div>
+    <div class="toolbar">
+      <div class="filters" id="filters" role="group" aria-label="Filter by platform">
+        <button type="button" data-f="all" aria-pressed="true">All (16)</button>
+        <button type="button" data-f="jira" aria-pressed="false">Jira (6)</button>
+        <button type="button" data-f="confluence" aria-pressed="false">Confluence (4)</button>
+        <button type="button" data-f="monday" aria-pressed="false">monday.com (5)</button>
+        <button type="button" data-f="sheets" aria-pressed="false">Google Sheets (1)</button>
+      </div>
+      <div class="tools-right">
+        <input class="search" id="search" type="search" placeholder="Search apps or tasks" aria-label="Search apps or tasks">
+      </div>
+    </div>
+    <div class="card tblwrap">
+      <table id="tbl">
+        <thead><tr>
+          <th style="width:36px"><span class="sr">Compare</span></th>
+          <th aria-sort="ascending"><button type="button" data-s="name">App <span class="sortmark"></span></button></th>
+          <th><button type="button" data-s="platform">Platform <span class="sortmark"></span></button></th>
+          <th>Best for</th>
+          <th><button type="button" data-s="pricing">Pricing <span class="sortmark"></span></button></th>
+          <th class="r"><button type="button" data-s="cost">Est. cost / year <span class="sortmark"></span></button></th>
+          <th></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>No apps match this search.</div>
+    </div>
+  </section>
+
+  <section class="card method" id="method">
+    <h2>How the estimate works</h2>
+    <ol>
+      <li>Hours lost per month = people × hours lost per person per week × 4.33 weeks.</li>
+      <li>Cost of lost time = those hours × hourly cost (default €35).</li>
+      <li>Estimated savings = cost of lost time × share recovered (default 50%).</li>
+      <li>App cost uses each app's published price tiers in euros; for apps whose listing is not yet priced in euros, the cost is left out.</li>
+      <li>These are planning estimates. Your real result depends on how much of the manual work the app actually replaces.</li>
+    </ol>
+  </section>
+</main>
+
+<div class="tray" id="tray" role="region" aria-label="Side-by-side comparison" aria-live="polite">
+  <div class="tray-in">
+    <div class="tray-head"><span id="trayCount"></span><button type="button" id="trayClear">Clear selection</button></div>
+    <div class="tray-grid" id="trayGrid"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© Pedro Carvalho · Day in Portugal · <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></span>
+    <a href="https://dayinportugal-coder.github.io/">dayinportugal-coder.github.io</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var HUB = "https://dayinportugal-coder.github.io/";
+var PLAT = {
+  jira:{name:"Jira",color:"#2563eb"},
+  confluence:{name:"Confluence",color:"#1d4ed8"},
+  monday:{name:"monday.com",color:"#e2445c"},
+  sheets:{name:"Google Sheets",color:"#0f9d58"}
+};
+var TINT = {jira:"rgba(37,99,235,.10)",confluence:"rgba(29,78,216,.10)",monday:"rgba(226,68,92,.10)",sheets:"rgba(15,157,88,.10)"};
+
+/* Pricing models (euros only). peruser: tiered per user per month by seat count. flat: monthly plan by team size. null: listing not priced in euros. */
+var APPS = [
+  {id:"epicpivot",name:"EpicPivot",ini:"EP",platform:"jira",url:HUB+"epicpivot/",live:true,
+   desc:"Cross-project epic roll-ups, worklog pivots and time-in-status reports inside Jira.",best:"Epic progress reporting without Excel exports",
+   tags:["reporting"],price:null,priceLabel:"See app page"},
+  {id:"clearsla",name:"ClearSLA",ini:"SL",platform:"jira",url:HUB+"clearsla/",live:true,
+   desc:"Business-hours SLA tracking, pause rules, breach alerts and CSV compliance reports.",best:"SLA tracking and breach alerts",
+   tags:["sla"],price:null,priceLabel:"See app page"},
+  {id:"clearcheck",name:"ClearCheck",ini:"CC",platform:"jira",url:HUB+"clearcheck/",live:true,
+   desc:"Native checklists, reusable templates and Definition of Done transition gates.",best:"Checklists and Definition of Done",
+   tags:["quality"],price:null,priceLabel:"See app page"},
+  {id:"clearcycle",name:"ClearCycle",ini:"CY",platform:"jira",url:HUB+"clearcycle-jira/",live:true,
+   desc:"Cycle time and bottleneck analytics with business vs calendar hours and reopen tracking.",best:"Cycle time and bottleneck analysis",
+   tags:["reporting","flow"],price:{type:"peruser",free:10,tiers:[[100,1.50],[250,1.20],[1000,0.75],[Infinity,0.35]]},priceLabel:"Free ≤10 users · from €1.50/user/mo"},
+  {id:"clearnotes",name:"ClearNotes",ini:"CN",platform:"jira",url:HUB+"clearnotes-jira/",live:true,
+   desc:"Release notes and changelogs generated from Fix Versions or Sprints, in four export formats.",best:"Release notes and changelogs",
+   tags:["releases"],price:{type:"peruser",free:10,tiers:[[100,1.20],[250,0.90],[1000,0.55],[Infinity,0.30]]},priceLabel:"Free ≤10 users · from €1.20/user/mo"},
+  {id:"cleardeps",name:"ClearDeps",ini:"CD",platform:"jira",url:HUB+"cleardeps-jira/",live:true,
+   desc:"Dependency map, critical path, blast radius, blocker risk queue and circular-loop detection.",best:"Dependencies, blockers and circular loops",
+   tags:["dependencies"],price:{type:"peruser",free:10,tiers:[[100,1.50],[250,1.10],[1000,0.70],[Infinity,0.35]]},priceLabel:"Free ≤10 users · from €1.50/user/mo"},
+  {id:"clearapprove",name:"ClearApprove",ini:"CA",platform:"confluence",url:HUB+"clearapprove/",live:true,
+   desc:"Visual multi-stage document approvals across spaces with version-locked audit trails.",best:"Document approvals and audit trails",
+   tags:["approvals"],price:null,priceLabel:"See app page"},
+  {id:"clearfresh",name:"ClearFresh",ini:"CF",platform:"confluence",url:HUB+"clearfresh-confluence/",live:true,
+   desc:"Stale page detection, owner review reminders and freshness scores per space.",best:"Keeping documentation up to date",
+   tags:["freshness"],price:{type:"peruser",free:10,tiers:[[100,1.20],[250,0.90],[1000,0.55],[Infinity,0.35]]},priceLabel:"Free ≤10 users · from €1.20/user/mo"},
+  {id:"clearglossary",name:"ClearGlossary",ini:"CG",platform:"confluence",url:HUB+"clearglossary-confluence/",live:true,
+   desc:"Team glossary of terms and acronyms, with term cards and page scanning.",best:"Shared terminology and acronyms",
+   tags:["glossary"],price:{type:"peruser",free:10,tiers:[[100,1.00],[250,0.75],[1000,0.45],[Infinity,0.25]]},priceLabel:"Free ≤10 users · from €1.00/user/mo"},
+  {id:"clearchangelog",name:"ClearChangelog",ini:"CL",platform:"confluence",url:HUB+"clearchangelog-confluence/",live:true,
+   desc:"Product updates portal and changelog by version, with Public/Internal audiences and HTML, RSS and Markdown exports.",best:"Changelogs and product updates portals",
+   tags:["changelog"],price:{type:"peruser",free:10,tiers:[[100,1.20],[250,0.90],[1000,0.55],[Infinity,0.30]]},priceLabel:"Free ≤10 users · from €1.20/user/mo"},
+  {id:"clearsubitems",name:"ClearSubitems",ini:"CS",platform:"monday",url:HUB+"clearsubitems-docs/",live:true,
+   desc:"Reusable subitem templates, roll-ups into real parent columns and two-way status sync.",best:"Subitem roll-ups and templates",
+   tags:["subitems"],price:null,priceLabel:"See app page"},
+  {id:"clearsignoff",name:"ClearSignOff",ini:"SO",platform:"monday",url:HUB+"clearsignoff-docs/",live:true,
+   desc:"Multi-stage approvals, required-field gates and an audit ledger with PDF dossiers.",best:"Approvals and sign-offs",
+   tags:["approvals"],price:null,priceLabel:"See app page"},
+  {id:"clearrecur",name:"ClearRecur",ini:"CR",platform:"monday",url:HUB+"clearrecur-monday/",live:true,
+   desc:"Recurring items with flexible schedules, business-day rules and templates with subitems.",best:"Recurring tasks and schedules",
+   tags:["recurring"],price:{type:"flat",plans:[[3,0],[Infinity,15]],business:39},priceLabel:"Free · €15/mo · €39/mo"},
+  {id:"clearcapacity",name:"ClearCapacity",ini:"CP",platform:"monday",url:HUB+"clearcapacity-monday/",live:true,
+   desc:"Weekly capacity matrix, PTO handling and ranked rebalance suggestions.",best:"Workload and capacity planning",
+   tags:["capacity"],price:{type:"flat",plans:[[5,0],[25,19],[Infinity,49]]},priceLabel:"Free ≤5 members · €19/mo · €49/mo"},
+  {id:"clearbudget",name:"ClearBudget",ini:"CB",platform:"monday",url:HUB+"clearbudget-monday/",live:true,
+   desc:"Budget vs actual hours and costs, role rate cards, burn %, projected overrun and gross margin.",best:"Project budget vs actual tracking",
+   tags:["budget"],price:{type:"flat",plans:[[5,0],[25,19],[Infinity,49]]},priceLabel:"Free ≤5 projects · €19/mo · €49/mo"},
+  {id:"matchledger",name:"MatchLedger",ini:"ML",platform:"sheets",url:HUB+"matchledger-sheets/",live:true,
+   desc:"Bank statement and invoice reconciliation with EU formats, fees, fuzzy names and duplicates.",best:"Bank and invoice reconciliation",
+   tags:["reconcile"],price:{type:"flat",plans:[[Infinity,12]]},priceLabel:"€12/mo or €99/yr"}
+];
+
+var PAINS = {
+  jira:[["reporting","Reporting & exports"],["sla","SLA tracking"],["quality","Checklists & DoD"],["flow","Cycle time"],["releases","Release notes"],["dependencies","Dependencies & blockers"]],
+  confluence:[["approvals","Approvals"],["freshness","Outdated pages"],["glossary","Terms & acronyms"],["changelog","Changelogs & updates"]],
+  monday:[["subitems","Subitems & roll-ups"],["approvals","Approvals"],["recurring","Recurring tasks"],["capacity","Workload planning"],["budget","Budget vs actuals"]],
+  sheets:[["reconcile","Bank reconciliation"]]
+};
+
+var state = {platform:"jira",users:25,hours:2,rate:35,recover:50,pains:[],filter:"all",q:"",sort:"name",dir:1,sel:[]};
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function eur(n,dec){return new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}).format(n)}
+function num(n,dec){return new Intl.NumberFormat("en-IE",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}).format(n)}
+function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+function $(id){return document.getElementById(id)}
+
+function monthlyCost(app,users){
+  var p = app.price; if(!p) return null;
+  if(p.type==="peruser"){
+    if(users<=p.free) return 0;
+    for(var i=0;i<p.tiers.length;i++){ if(users<=p.tiers[i][0]) return users*p.tiers[i][1]; }
+  }
+  if(p.type==="flat"){
+    for(var j=0;j<p.plans.length;j++){ if(users<=p.plans[j][0]) return p.plans[j][1]; }
+  }
+  return null;
+}
+function yearlyCost(app,users){
+  var m = monthlyCost(app,users); if(m===null) return null;
+  if(app.id==="matchledger") return 99; // yearly plan is cheaper than 12 × monthly
+  return m*12;
+}
+
+/* Animated numbers */
+var shown = {};
+function animate(id,target,fmt){
+  var el=$(id), from = shown[id]===undefined?target:shown[id];
+  shown[id]=target;
+  if(reduceMotion || from===target){ el.textContent=fmt(target); return; }
+  var t0=performance.now(), dur=420;
+  if(el._raf) cancelAnimationFrame(el._raf);
+  function step(t){
+    var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
+    el.textContent=fmt(from+(target-from)*e);
+    if(k<1) el._raf=requestAnimationFrame(step);
+  }
+  el._raf=requestAnimationFrame(step);
+}
+
+function score(app){
+  var s = 0;
+  state.pains.forEach(function(p){ if(app.tags.indexOf(p)>=0) s+=10; });
+  return s;
+}
+function ranked(){
+  var list = APPS.filter(function(a){return a.platform===state.platform});
+  return list.map(function(a,i){return {a:a,s:score(a),i:i}}).sort(function(x,y){return y.s-x.s || x.i-y.i}).map(function(o){return o});
+}
+
+var ARROW = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+
+function renderPains(){
+  var box=$("pains"); box.innerHTML="";
+  PAINS[state.platform].forEach(function(p){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.dataset.pain=p[0]; b.textContent=p[1];
+    b.setAttribute("aria-pressed", state.pains.indexOf(p[0])>=0 ? "true":"false");
+    b.addEventListener("click",function(){
+      var i=state.pains.indexOf(p[0]);
+      if(i>=0) state.pains.splice(i,1); else state.pains.push(p[0]);
+      renderPains(); update();
+    });
+    box.appendChild(b);
+  });
+}
+
+function iconStyle(a){return 'background:'+TINT[a.platform]+';color:'+PLAT[a.platform].color}
+
+function renderRecs(savedYear){
+  var list = ranked(), box=$("recs"); box.innerHTML="";
+  var max = state.platform==="sheets" ? 1 : 3;
+  var anyPain = state.pains.length>0;
+  $("recPlat").textContent = PLAT[state.platform].name;
+  $("recSub").textContent = anyPain ? "Ordered by how well each app matches the work you selected." : "All apps for this platform. Select where the time goes to refine the order.";
+  list.slice(0,max).forEach(function(o,idx){
+    var a=o.a, yc=yearlyCost(a,state.users);
+    var el=document.createElement("article");
+    el.className="card rec"; el.style.animationDelay=(idx*50)+"ms";
+    var tag = o.s>0 ? '<span class="tag match">Matches your selection</span>' : '<span class="tag live">'+PLAT[a.platform].name+'</span>';
+    var costLine = yc===null ? "See pricing" : (yc===0 ? "Free for your team size" : "Est. "+eur(yc)+" / year");
+    el.innerHTML =
+      '<div class="rec-top"><span class="appicon" style="'+iconStyle(a)+'">'+a.ini+'</span><div><h3>'+a.name+'</h3><div class="plat">'+PLAT[a.platform].name+(a.live?"":" · listing in preparation")+'</div></div></div>'+
+      '<p>'+a.desc+'</p>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">'+tag+(a.live?"":'<span class="tag soon">Coming soon</span>')+'</div>'+
+      '<div class="rec-foot"><span style="color:var(--text-muted)">'+costLine+'</span><a href="'+a.url+'" target="_blank" rel="noopener">'+(a.live?"View app":"View hub")+ARROW+'</a></div>';
+    box.appendChild(el);
+  });
+  return list[0] ? list[0].a : null;
+}
+
+function update(){
+  var weeks = 52/12;
+  var hoursMonth = state.users*state.hours*weeks;
+  var lostMonth = hoursMonth*state.rate, lostYear = lostMonth*12;
+  var savedMonth = lostMonth*state.recover/100, savedYear = savedMonth*12;
+  var top = ranked()[0] ? ranked()[0].a : null;
+  renderRecs(savedYear);
+  var topCost = top ? yearlyCost(top,state.users) : null;
+
+  animate("kYear",savedYear,function(v){return eur(v)});
+  animate("kMonth",savedMonth,function(v){return eur(v)});
+  $("kYearD").textContent = num(hoursMonth*state.recover/100*12,0)+" hours a year at "+eur(state.rate)+"/h";
+  $("kMonthD").textContent = num(hoursMonth*state.recover/100,1)+" hours a month";
+  if(topCost===null){
+    animate("kNet",savedYear,function(v){return eur(v)});
+    $("kNetD").textContent = top ? "before "+top.name+" cost (see app page)" : "";
+  }else{
+    animate("kNet",savedYear-topCost,function(v){return eur(v)});
+    $("kNetD").textContent = "per year, after "+top.name+" ("+(topCost===0?"free":eur(topCost)+"/yr")+")";
+  }
+  $("bLost").textContent = eur(lostYear);
+  var c = topCost===null?0:topCost;
+  var ps = lostYear>0 ? clamp(savedYear/lostYear*100,0,100) : 0;
+  var pc = lostYear>0 ? clamp(c/lostYear*100,0,100-ps) : 0;
+  $("barSaved").style.width = ps+"%";
+  $("barCost").style.width = pc+"%";
+  if(topCost!==null && topCost>0 && savedMonth>0){
+    var months = topCost/12/savedMonth;
+    $("bPayback").textContent = top.name+" pays for itself in about "+(months<1 ? "under a month" : num(months,1)+" months");
+  }else if(topCost===0){
+    $("bPayback").textContent = top.name+" is free for this team size";
+  }else{$("bPayback").textContent="";}
+  renderTable();
+  renderTray();
+}
+
+/* Table */
+function renderTable(){
+  var tb=$("tbody"); tb.innerHTML="";
+  var q=state.q.trim().toLowerCase();
+  var rows = APPS.filter(function(a){
+    if(state.filter!=="all" && a.platform!==state.filter) return false;
+    if(!q) return true;
+    return (a.name+" "+a.desc+" "+a.best+" "+PLAT[a.platform].name).toLowerCase().indexOf(q)>=0;
+  }).map(function(a){return {a:a,c:yearlyCost(a,state.users)}});
+  var k=state.sort, d=state.dir;
+  rows.sort(function(x,y){
+    var va,vb;
+    if(k==="cost"){ va = x.c===null?Infinity:x.c; vb = y.c===null?Infinity:y.c; return (va-vb)*d; }
+    if(k==="platform"){ va=PLAT[x.a.platform].name; vb=PLAT[y.a.platform].name; }
+    else if(k==="pricing"){ va=x.a.priceLabel; vb=y.a.priceLabel; }
+    else { va=x.a.name; vb=y.a.name; }
+    return va.localeCompare(vb)*d || x.a.name.localeCompare(y.a.name);
+  });
+  rows.forEach(function(r){
+    var a=r.a, tr=document.createElement("tr");
+    var sel = state.sel.indexOf(a.id)>=0;
+    if(sel) tr.className="sel";
+    tr.innerHTML =
+      '<td><input type="checkbox" data-id="'+a.id+'" aria-label="Compare '+a.name+'"'+(sel?" checked":"")+'></td>'+
+      '<td><div class="appcell"><span class="appicon" style="'+iconStyle(a)+'">'+a.ini+'</span><div><strong>'+a.name+(a.live?"":' <span class="tag soon">Coming soon</span>')+'</strong><small>'+a.desc+'</small></div></div></td>'+
+      '<td><span class="platbadge"><i style="background:'+PLAT[a.platform].color+'"></i>'+PLAT[a.platform].name+'</span></td>'+
+      '<td>'+a.best+'</td>'+
+      '<td class="mono" style="white-space:nowrap">'+a.priceLabel+'</td>'+
+      '<td class="r mono">'+(r.c===null?'<span style="color:var(--text-muted)">—</span>':(r.c===0?'Free':eur(r.c)))+'</td>'+
+      '<td class="r"><a href="'+a.url+'" target="_blank" rel="noopener" style="font-weight:500;white-space:nowrap">'+(a.live?"View":"Hub")+' →</a></td>';
+    tb.appendChild(tr);
+  });
+  $("empty").hidden = rows.length>0;
+  document.querySelectorAll("#tbl thead th").forEach(function(th){
+    var b=th.querySelector("button"); if(!b) return;
+    var m=b.querySelector(".sortmark");
+    if(b.dataset.s===state.sort){ th.setAttribute("aria-sort", state.dir===1?"ascending":"descending"); m.textContent = state.dir===1?"▲":"▼"; }
+    else { th.removeAttribute("aria-sort"); m.textContent=""; }
+  });
+}
+
+function renderTray(){
+  var tray=$("tray"), apps = state.sel.map(function(id){return APPS.filter(function(a){return a.id===id})[0]});
+  tray.classList.toggle("on", apps.length>0);
+  $("trayCount").textContent = apps.length===1 ? "1 app selected · pick up to 2 more" : apps.length+" apps selected";
+  var g=$("trayGrid"); g.style.setProperty("--n", Math.max(1,apps.length)); g.innerHTML="";
+  var weeks=52/12, savedYear = state.users*state.hours*weeks*state.rate*12*state.recover/100;
+  apps.forEach(function(a){
+    var c=yearlyCost(a,state.users);
+    var d=document.createElement("div"); d.className="tc";
+    d.innerHTML='<strong>'+a.name+'</strong><small>'+PLAT[a.platform].name+(a.live?"":" · coming soon")+'</small>'+
+      '<dl><dt>Best for</dt><dd>'+a.best+'</dd><dt>Pricing</dt><dd>'+a.priceLabel+'</dd>'+
+      '<dt>Est. cost / year</dt><dd>'+(c===null?"—":(c===0?"Free":eur(c)))+'</dd>'+
+      '<dt>Net savings / year</dt><dd>'+(c===null||a.platform!==state.platform?"—":eur(savedYear-c))+'</dd></dl>';
+    g.appendChild(d);
+  });
+}
+
+/* Wiring */
+function setRangeFill(r){ var p=(r.value-r.min)/(r.max-r.min)*100; r.style.setProperty("--p",p+"%"); }
+function bindPair(rangeId,numId,key,min,max,fmt){
+  var r=$(rangeId), n=$(numId);
+  function apply(v,src){
+    if(isNaN(v)) return;
+    v=clamp(v,min,max); state[key]=v;
+    if(src!=="r") r.value=clamp(v,+r.min,+r.max);
+    if(src!=="n") n.value=v;
+    setRangeFill(r);
+    if(fmt) $(numId+"V").textContent=fmt(v);
+    update();
+  }
+  r.addEventListener("input",function(){apply(parseFloat(r.value),"r")});
+  n.addEventListener("input",function(){ if(n.value==="") return; apply(parseFloat(n.value),"n")});
+  n.addEventListener("blur",function(){ n.value=state[key]; });
+  setRangeFill(r);
+}
+bindPair("usersR","users","users",1,5000,function(v){return num(v)});
+bindPair("hoursR","hours","hours",0,60,function(v){return num(v, v%1?1:0)+" h"});
+["rate","recover"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    var v=parseFloat($(id).value); if(isNaN(v)) return;
+    state[id]= id==="rate"? clamp(v,1,500) : clamp(v,0,100); update();
+  });
+  $(id).addEventListener("blur",function(){ $(id).value=state[id]; });
+});
+
+var platBtns = Array.prototype.slice.call(document.querySelectorAll("#platforms button"));
+function setPlatform(p){
+  state.platform=p; state.pains=[];
+  platBtns.forEach(function(b){ b.setAttribute("aria-checked", b.dataset.p===p?"true":"false"); b.tabIndex = b.dataset.p===p?0:-1; });
+  renderPains(); update();
+}
+platBtns.forEach(function(b,i){
+  b.addEventListener("click",function(){setPlatform(b.dataset.p)});
+  b.addEventListener("keydown",function(e){
+    var k=e.key, j=-1;
+    if(k==="ArrowRight"||k==="ArrowDown") j=(i+1)%platBtns.length;
+    if(k==="ArrowLeft"||k==="ArrowUp") j=(i-1+platBtns.length)%platBtns.length;
+    if(j>=0){ e.preventDefault(); setPlatform(platBtns[j].dataset.p); platBtns[j].focus(); }
+  });
+});
+
+document.querySelectorAll("#filters button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.filter=b.dataset.f;
+    document.querySelectorAll("#filters button").forEach(function(x){x.setAttribute("aria-pressed", x===b?"true":"false")});
+    renderTable();
+  });
+});
+$("search").addEventListener("input",function(){ state.q=this.value; renderTable(); });
+document.querySelectorAll("#tbl thead th button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(state.sort===b.dataset.s) state.dir=-state.dir; else { state.sort=b.dataset.s; state.dir=1; }
+    renderTable();
+  });
+});
+$("tbody").addEventListener("change",function(e){
+  var cb=e.target; if(!cb.dataset || !cb.dataset.id) return;
+  var id=cb.dataset.id, i=state.sel.indexOf(id);
+  if(cb.checked){
+    if(state.sel.length>=3){ cb.checked=false; return; }
+    state.sel.push(id);
+  } else if(i>=0) state.sel.splice(i,1);
+  renderTable(); renderTray();
+});
+$("trayClear").addEventListener("click",function(){ state.sel=[]; renderTable(); renderTray(); });
+
+setPlatform("jira");
+})();
+</script>
+</body>
+</html>

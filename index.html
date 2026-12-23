@@ -67,7 +67,7 @@
       {
         "@type": "ItemList",
         "name": "Day in Portugal B2B Add-ons",
-        "numberOfItems": 13,
+        "numberOfItems": 16,
         "itemListElement": [
           {
             "@type": "SoftwareApplication",
@@ -184,6 +184,33 @@
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "monday.com",
             "url": "https://dayinportugal-coder.github.io/clearcapacity-monday/",
+            "publisher": { "@id": "https://dayinportugal-coder.github.io/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 14,
+            "name": "ClearDeps",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Jira Cloud",
+            "url": "https://dayinportugal-coder.github.io/cleardeps-jira/",
+            "publisher": { "@id": "https://dayinportugal-coder.github.io/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 15,
+            "name": "ClearChangelog",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Confluence Cloud",
+            "url": "https://dayinportugal-coder.github.io/clearchangelog-confluence/",
+            "publisher": { "@id": "https://dayinportugal-coder.github.io/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "position": 16,
+            "name": "ClearBudget",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "monday.com",
+            "url": "https://dayinportugal-coder.github.io/clearbudget-monday/",
             "publisher": { "@id": "https://dayinportugal-coder.github.io/#organization" }
           }
         ]
@@ -433,6 +460,18 @@
       box-shadow: var(--shadow-xs);
       transition: border-color 140ms var(--ease), background 140ms var(--ease), transform 140ms var(--ease);
     }
+    .hero-roi-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary, #475569);
+      text-decoration: none;
+      transition: color 140ms var(--ease);
+    }
+    .hero-roi-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
     .btn-secondary:hover {
       border-color: rgba(15, 23, 42, 0.26);
       background: #ffffff;
@@ -865,10 +904,10 @@
       </a>
 
       <nav class="nav-tabs" aria-label="Filter apps by platform">
-        <button class="nav-tab" data-filter="all" aria-pressed="true">All (13)</button>
-        <button class="nav-tab" data-filter="jira" aria-pressed="false">Jira (5)</button>
-        <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence (3)</button>
-        <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com (4)</button>
+        <button class="nav-tab" data-filter="all" aria-pressed="true">All (16)</button>
+        <button class="nav-tab" data-filter="jira" aria-pressed="false">Jira (6)</button>
+        <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence (4)</button>
+        <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com (5)</button>
         <button class="nav-tab" data-filter="sheets" aria-pressed="false">Google Sheets (1)</button>
       </nav>
 
@@ -894,7 +933,8 @@
             Subscribe for launch updates
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="#apps" class="btn-secondary">Browse all 13 apps</a>
+          <a href="#apps" class="btn-secondary">Browse all 16 apps</a>
+          <a href="roi-calculator.html" class="hero-roi-link">Estimate your ROI in euros <span aria-hidden="true">&rarr;</span></a>
         </div>
 
         <div class="trust-strip">
@@ -918,11 +958,11 @@
       <div class="container">
         <div class="section-head">
           <h2 class="section-title">B2B Add-ons</h2>
-          <span class="section-meta" id="app-count">Showing 13 of 13 apps</span>
+          <span class="section-meta" id="app-count">Showing 16 of 16 apps</span>
         </div>
 
         <div class="mobile-filters" aria-label="Filter apps by platform (mobile)">
-          <button class="nav-tab" data-filter="all" aria-pressed="true">All (13)</button>
+          <button class="nav-tab" data-filter="all" aria-pressed="true">All (16)</button>
           <button class="nav-tab" data-filter="jira" aria-pressed="false">Jira</button>
           <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence</button>
           <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com</button>
@@ -1313,6 +1353,94 @@
               </div>
             </div>
           </article>
+          <!-- 14. ClearDeps -->
+          <article class="card" data-platform="jira">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-jira">CD</div>
+                  <div>
+                    <h3 class="app-name">ClearDeps</h3>
+                    <div class="platform-label">Jira Cloud</div>
+                  </div>
+                </div>
+                <span class="status-badge status-live"><span class="status-dot"></span>Live demo &amp; docs</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Dependency and blocker visualizer for Jira Cloud — a dependency map with the critical path, blast radius on click, a prioritised blocker risk queue, circular-loop detection and a dependency chain panel on every issue.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; €1.50/user/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/cleardeps-jira/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/cleardeps-jira/demo.html" class="card-btn">Live Demo</a>
+                <a href="https://dayinportugal-coder.github.io/cleardeps-jira/docs.html" class="card-btn">Docs</a>
+              </div>
+            </div>
+          </article>
+          <!-- 15. ClearChangelog -->
+          <article class="card" data-platform="confluence">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-confluence">CL</div>
+                  <div>
+                    <h3 class="app-name">ClearChangelog</h3>
+                    <div class="platform-label">Confluence Cloud</div>
+                  </div>
+                </div>
+                <span class="status-badge status-live"><span class="status-dot"></span>Live demo &amp; docs</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Changelog and product updates portal for Confluence Cloud — releases by version and date, Public or Internal audiences, an embeddable feed macro, and one-click exports to HTML, RSS and Markdown.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>100% Atlassian Forge</span>
+                <span class="spec-price">Free &le;10 users &middot; €1.20/user/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearchangelog-confluence/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearchangelog-confluence/demo.html" class="card-btn">Live Demo</a>
+                <a href="https://dayinportugal-coder.github.io/clearchangelog-confluence/docs.html" class="card-btn">Docs</a>
+              </div>
+            </div>
+          </article>
+          <!-- 16. ClearBudget -->
+          <article class="card" data-platform="monday">
+            <div>
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="app-icon icon-monday">CB</div>
+                  <div>
+                    <h3 class="app-name">ClearBudget</h3>
+                    <div class="platform-label">monday.com</div>
+                  </div>
+                </div>
+                <span class="status-badge status-live"><span class="status-dot"></span>Live demo &amp; docs</span>
+              </div>
+              <p class="card-desc" style="margin-top: 14px;">
+                Budget vs actual tracker for monday.com — compare budget, actual hours and costs in euros across projects, with role rate cards, burn %, projected overrun, gross margin and overrun alerts.
+              </p>
+            </div>
+            <div>
+              <div class="spec-row">
+                <span>Native monday app</span>
+                <span class="spec-price">Free &middot; €19/mo &middot; €49/mo</span>
+              </div>
+              <div class="card-actions" style="margin-top: 12px;">
+                <a href="https://dayinportugal-coder.github.io/clearbudget-monday/" class="card-btn card-btn-primary">Product Overview &rarr;</a>
+                <a href="https://dayinportugal-coder.github.io/clearbudget-monday/demo.html" class="card-btn">Live Demo</a>
+                <a href="https://dayinportugal-coder.github.io/clearbudget-monday/pricing.html" class="card-btn">Pricing</a>
+                <a href="https://dayinportugal-coder.github.io/clearbudget-monday/docs.html" class="card-btn">Docs</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1696,6 +1824,7 @@
         <a href="https://x.com/_peterk" target="_blank" rel="noopener noreferrer">X (@_peterk)</a>
         <a href="https://github.com/dayinportugal-coder" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://netmend.gumroad.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe</a>
+        <a href="roi-calculator.html">ROI calculator</a>
         <a href="./llms.txt">llms.txt</a>
         <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>
       </div>
