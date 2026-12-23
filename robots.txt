@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dayinportugal-coder.github.io/sitemap.xml
+# AI & LLM discovery: https://dayinportugal-coder.github.io/llms.txt

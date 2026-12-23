@@ -1,0 +1,28 @@
+# Pedro Carvalho — B2B Add-ons Hub
+
+> Central product hub for seven focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent pricing, built for real ops, finance, and engineering teams.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira, Confluence, monday.com & Google Sheets
+- **Website:** https://dayinportugal-coder.github.io/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- EpicPivot (Jira Cloud): Epic roll-up, pivot tables, worklogs, and Time in Status inside Forge.
+- ClearApprove (Confluence Cloud): Visual multi-stage document approval workflows and ISO 27001 / SOC 2 audit trails.
+- ClearSLA (Jira Cloud & JSM): Business-hours SLA tracking, pause rules, and breach alerts without requiring JSM.
+- ClearCheck (Jira Cloud): Reusable checklists, Definition of Done templates, and workflow transition validators.
+- ClearSubitems (monday.com): Subitem roll-up to real parent columns and auto-created subitem templates.
+- ClearSignOff (monday.com): Multi-stage approval workflows, required-field pre-flight gates, and PDF audit dossiers.
+- MatchLedger (Google Sheets): 5-pass bank and invoice reconciliation engine directly inside Google Sheets.
+
+## Pages & Documentation
+- [Jira, monday.com & Sheets Add-ons — Pedro Carvalho](https://dayinportugal-coder.github.io/): Native B2B add-ons for Jira, Confluence, monday.com, and Google Sheets by Pedro Carvalho (Day in Portugal). Zero external servers, clear pricing.
+
+## Frequently Asked Questions
+- **Do these add-ons send my data to external servers?** No. The Atlassian apps run natively on Atlassian Forge, MatchLedger runs inside Google Apps Script in your spreadsheet, and the monday.com apps store only minimal board configuration with zero third-party data resale.
+- **How much do the add-ons cost?** Each app has clear, predictable pricing published on its documentation and marketplace listing, with no hidden enterprise tier lock-ins. All prices are shown clearly before installation.
+- **Who builds and supports these apps?** All seven add-ons are built and supported directly by Pedro Carvalho (Day in Portugal). Support requests are answered via dayinportugal@gmail.com.
