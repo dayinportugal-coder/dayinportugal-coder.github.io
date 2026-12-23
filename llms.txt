@@ -1,6 +1,6 @@
 # Pedro Carvalho — B2B Add-ons Hub
 
-> Central product hub for seven focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent pricing, built for real ops, finance, and engineering teams.
+> Central product hub for focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent pricing, built for real ops, finance, and engineering teams.
 
 ## Overview
 - **Publisher:** Pedro Carvalho (Day in Portugal)
@@ -25,4 +25,4 @@
 ## Frequently Asked Questions
 - **Do these add-ons send my data to external servers?** No. The Atlassian apps run natively on Atlassian Forge, MatchLedger runs inside Google Apps Script in your spreadsheet, and the monday.com apps store only minimal board configuration with zero third-party data resale.
 - **How much do the add-ons cost?** Each app has clear, predictable pricing published on its documentation and marketplace listing, with no hidden enterprise tier lock-ins. All prices are shown clearly before installation.
-- **Who builds and supports these apps?** All seven add-ons are built and supported directly by Pedro Carvalho (Day in Portugal). Support requests are answered via dayinportugal@gmail.com.
+- **Who builds and supports these apps?** All add-ons are built and supported directly by Pedro Carvalho (Day in Portugal). Support requests are answered via dayinportugal@gmail.com.
