@@ -1,28 +1,27 @@
 # Pedro Carvalho — B2B Add-ons Hub
 
-> Central product hub for focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent pricing, built for real ops, finance, and engineering teams.
+> Central product hub for ten focused B2B add-ons built by Pedro Carvalho (Day in Portugal) for Jira Cloud, Confluence Cloud, monday.com, and Google Sheets. Zero external servers, transparent EUR pricing, built for real ops, finance, and engineering teams.
 
 ## Overview
 - **Publisher:** Pedro Carvalho (Day in Portugal)
-- **Platform:** Jira, Confluence, monday.com & Google Sheets
+- **Platform:** Jira Cloud, Confluence Cloud, monday.com & Google Sheets
 - **Website:** https://dayinportugal-coder.github.io/
-- **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
 - **Last Updated:** 2026-12-23
 
-## Key Capabilities
-- EpicPivot (Jira Cloud): Epic roll-up, pivot tables, worklogs, and Time in Status inside Forge.
-- ClearApprove (Confluence Cloud): Visual multi-stage document approval workflows and ISO 27001 / SOC 2 audit trails.
-- ClearSLA (Jira Cloud & JSM): Business-hours SLA tracking, pause rules, and breach alerts without requiring JSM.
-- ClearCheck (Jira Cloud): Reusable checklists, Definition of Done templates, and workflow transition validators.
-- ClearSubitems (monday.com): Subitem roll-up to real parent columns and auto-created subitem templates.
-- ClearSignOff (monday.com): Multi-stage approval workflows, required-field pre-flight gates, and PDF audit dossiers.
-- MatchLedger (Google Sheets): 5-pass bank and invoice reconciliation engine directly inside Google Sheets.
-
-## Pages & Documentation
-- [Jira, monday.com & Sheets Add-ons — Pedro Carvalho](https://dayinportugal-coder.github.io/): Native B2B add-ons for Jira, Confluence, monday.com, and Google Sheets by Pedro Carvalho (Day in Portugal). Zero external servers, clear pricing.
+## Product Suite (10 Apps)
+- **EpicPivot** (Jira Cloud, Free <=10 users · €101/mo for 100u): Epic roll-up, pivot tables, worklogs, and Time in Status inside Atlassian Forge. https://dayinportugal-coder.github.io/epicpivot/
+- **ClearApprove** (Confluence Cloud, Free <=10 users · €1.31/user/mo): Visual multi-stage document approval workflows and ISO 27001 / SOC 2 audit trails. https://dayinportugal-coder.github.io/clearapprove/
+- **ClearSLA** (Jira Cloud & JSM, Free <=10 users · €0.98/user/mo): Business-hours SLA tracking, pause rules, and breach alerts without requiring JSM. https://dayinportugal-coder.github.io/clearsla/
+- **ClearCheck** (Jira Cloud, Free <=10 users · €0.46/user/mo): Reusable checklists, Definition of Done templates, and workflow transition validators. https://dayinportugal-coder.github.io/clearcheck/
+- **ClearCycle** (Jira Cloud, Free <=10 users · €1.50/user/mo): Business-hours Time in Status, cycle-time bottleneck analytics, and SLA-aware status reporting inside Atlassian Forge. https://dayinportugal-coder.github.io/clearcycle-jira/
+- **ClearFresh** (Confluence Cloud, Free <=10 users · €1.20/user/mo): Stale-page freshness dashboards, page review owners, review intervals, and daily reminder digests inside Atlassian Forge. https://dayinportugal-coder.github.io/clearfresh-confluence/
+- **ClearSubitems** (monday.com, 14-day trial · From €18/mo): Subitem roll-up to real parent columns and auto-created subitem templates. https://dayinportugal-coder.github.io/clearsubitems-docs/
+- **ClearSignOff** (monday.com, 14-day trial · From €46/mo): Multi-stage approval workflows, required-field pre-flight gates, and SHA-256 PDF audit dossiers. https://dayinportugal-coder.github.io/clearsignoff-docs/
+- **ClearRecur** (monday.com, Free · €15/mo · €39/mo): Recurring tasks from template items with automatic date shifting, subitem cloning, and run history. https://dayinportugal-coder.github.io/clearrecur-monday/
+- **MatchLedger** (Google Sheets): 5-pass bank and invoice reconciliation engine directly inside Google Sheets with zero external requests. https://dayinportugal-coder.github.io/matchledger-sheets/
 
 ## Frequently Asked Questions
-- **Do these add-ons send my data to external servers?** No. The Atlassian apps run natively on Atlassian Forge, MatchLedger runs inside Google Apps Script in your spreadsheet, and the monday.com apps store only minimal board configuration with zero third-party data resale.
-- **How much do the add-ons cost?** Each app has clear, predictable pricing published on its documentation and marketplace listing, with no hidden enterprise tier lock-ins. All prices are shown clearly before installation.
-- **Who builds and supports these apps?** All add-ons are built and supported directly by Pedro Carvalho (Day in Portugal). Support requests are answered via dayinportugal@gmail.com.
+- **Do these add-ons send my data to external servers?** No. The Atlassian apps run natively on Atlassian Forge, MatchLedger runs inside Google Apps Script in your spreadsheet, and the monday.com apps run on monday code with zero third-party data resale.
+- **How much do the add-ons cost?** Each app has transparent pricing listed in EUR on the hub and on its documentation page, with free tiers or 14-day trials before paid billing.
+- **Who builds and supports these apps?** All add-ons are built and supported directly by Pedro Carvalho (Day in Portugal) via dayinportugal@gmail.com.
