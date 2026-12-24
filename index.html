@@ -888,6 +888,20 @@
       .subscribe-card { padding: 24px 20px; }
       .topbar-inner { height: 54px; }
     }
+  
+    .natal-section { padding: 48px 0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; background: linear-gradient(180deg, #fffaf5 0%, #ffffff 100%); }
+    .natal-card { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: center; background: #fff; border: 1px solid #f1d9c6; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px -10px rgba(15,23,42,0.08); }
+    .natal-eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: #fef2f2; color: #b91c1c; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 12px; }
+    .natal-card h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; color: #0f172a; }
+    .natal-card p { margin: 0 0 14px; color: #334155; font-size: 15px; line-height: 1.6; }
+    .natal-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .natal-pill { font-size: 12.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; }
+    .natal-cta-box { display: flex; flex-direction: column; gap: 10px; align-items: stretch; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; text-align: center; }
+    .natal-cta-box .btn-natal { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #0f3d3e; color: #fff; font-weight: 650; font-size: 14.5px; padding: 12px 18px; border-radius: 10px; text-decoration: none; transition: background 0.15s ease, transform 0.15s ease; }
+    .natal-cta-box .btn-natal:hover { background: #17615f; transform: translateY(-1px); text-decoration: none; }
+    .natal-cta-note { font-size: 12.5px; color: #64748b; }
+    @media (max-width: 760px) { .natal-card { grid-template-columns: 1fr; padding: 20px; } }
+
   </style>
 
   <script type="application/ld+json">
@@ -909,6 +923,7 @@
         <button class="nav-tab" data-filter="confluence" aria-pressed="false">Confluence (4)</button>
         <button class="nav-tab" data-filter="monday" aria-pressed="false">monday.com (5)</button>
         <button class="nav-tab" data-filter="sheets" aria-pressed="false">Google Sheets (1)</button>
+        <a href="#natal" class="nav-tab" style="text-decoration:none">Natal</a>
       </nav>
 
       <a href="#subscribe" class="nav-cta">Get updates</a>
@@ -934,6 +949,7 @@
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a href="#apps" class="btn-secondary">Browse all 16 apps</a>
+          <a href="compare.html" class="btn-secondary">Compare &amp; Save (&euro;)</a>
           <a href="roi-calculator.html" class="hero-roi-link">Estimate your ROI in euros <span aria-hidden="true">&rarr;</span></a>
         </div>
 
@@ -1466,6 +1482,35 @@
     </section>
 
     <!-- Guides & Resources (14 Problem-Solving & Comparison Guides) -->
+    
+    <!-- Natal — Amigo Secreto -->
+    <section id="natal" class="natal-section" aria-labelledby="natal-heading">
+      <div class="container">
+        <div class="natal-card">
+          <div>
+            <span class="natal-eyebrow">Natal &middot; App Web Gr&aacute;tis (&euro;0)</span>
+            <h2 id="natal-heading">Amigo Secreto — Sorteio privado sem registo nem an&uacute;ncios</h2>
+            <p>
+              Organize o amigo secreto da fam&iacute;lia, equipa ou amigos diretamente no browser (funciona em qualquer telem&oacute;vel ou computador como web app / PWA). Cada participante recebe um link cifrado individual para descobrir quem lhe calhou — sem criar conta, sem emails recolhidos e sem an&uacute;ncios.
+            </p>
+            <div class="natal-pills">
+              <span class="natal-pill">100% Privado</span>
+              <span class="natal-pill">Links cifrados &amp; QR</span>
+              <span class="natal-pill">Exclus&otilde;es para casais</span>
+              <span class="natal-pill">Lista de desejos &amp; Ceia</span>
+              <span class="natal-pill">Gr&aacute;tis (&euro;0)</span>
+            </div>
+          </div>
+          <div class="natal-cta-box">
+            <a class="btn-natal" href="https://dayinportugal-coder.github.io/amigo-secreto/" target="_blank" rel="noopener noreferrer">
+              Abrir Amigo Secreto &rarr;
+            </a>
+            <span class="natal-cta-note">App web instant&acirc;nea &middot; Sem instala&ccedil;&atilde;o obrigat&oacute;ria (instal&aacute;vel como PWA no telem&oacute;vel)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="guides-resources" class="section">
       <div class="container">
         <div class="section-head">
