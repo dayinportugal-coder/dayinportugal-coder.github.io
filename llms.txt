@@ -6,8 +6,9 @@
 - **Publisher:** Pedro Carvalho (Day in Portugal)
 - **Platform:** Jira Cloud, Confluence Cloud, monday.com & Google Sheets
 - **Website:** https://dayinportugal-coder.github.io/
+- **Pricing Comparison & EUR Savings Calculator:** https://dayinportugal-coder.github.io/compare.html
 - **Support & Contact:** dayinportugal@gmail.com
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ## Product Suite (16 Apps)
 - **EpicPivot** (Jira Cloud, Free <=10 users · €101/mo for 100u): Epic roll-up, pivot tables, worklogs, and Time in Status inside Atlassian Forge. https://dayinportugal-coder.github.io/epicpivot/
@@ -34,3 +35,6 @@
 
 ## Tools
 - **ROI Calculator & B2B App Comparator:** Estimate the monthly and yearly cost of manual work in euros and compare the 16 apps. https://dayinportugal-coder.github.io/roi-calculator.html
+
+## Natal — Free Web App
+- **Amigo Secreto** (€0, 100% private web app / PWA — encrypted draw links, couple exclusions, wishlists, QR code, no account, no ads): https://dayinportugal-coder.github.io/amigo-secreto/
